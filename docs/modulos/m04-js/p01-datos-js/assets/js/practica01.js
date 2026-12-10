@@ -18,7 +18,8 @@
 // TODO 1.2 Muestra SERVICIOS en la consola como tabla.
 
 // TODO 1.3 Escribe en la página cuántos servicios hay, con mostrar().
-
+console.table(SERVICIOS);
+mostrar("Servicios registrados", `La clínica ofrece ${SERVICIOS.length} servicios.`);
 
 // =====================================================================
 // PASO 2 · Función pura para el formato de precio
@@ -27,9 +28,11 @@
 //   formatearPrecio(18)   → "B/. 18.00"
 //   formatearPrecio(null) → "no aplica"
 function formatearPrecio(valor) {
-
+  if (valor === null) {
+    return "no aplica";
+  }
+  return `B/. ${valor.toFixed(2)}`;
 }
-
 
 // =====================================================================
 // PASO 3 · filter + map: servicios de una categoría
@@ -41,6 +44,15 @@ function formatearPrecio(valor) {
 // TODO 3.3 map: cada servicio convertido en una línea de texto.
 
 // TODO 3.4 Muestra las líneas con mostrar().
+const CATEGORIA = "vacunas";
+
+const deLaCategoria = SERVICIOS.filter((servicio) => servicio.categoria === CATEGORIA);
+
+const lineas = deLaCategoria.map(({ nombre, precioPerro, precioGato, duracionMin }) =>
+  `${nombre} · perro ${formatearPrecio(precioPerro)} · gato ${formatearPrecio(precioGato)} · ${duracionMin} min`
+);
+
+mostrar(`Servicios de la categoría «${CATEGORIA}»`, lineas);
 
 
 // =====================================================================
@@ -53,7 +65,16 @@ function formatearPrecio(valor) {
 // TODO 4.3 El total con reduce.
 
 // TODO 4.4 Muestra cada dosis y el total.
+const PLAN_CACHORRO = ["VAC-02", "VAC-02", "VAC-04", "VAC-01"];
 
+const dosisDelPlan = PLAN_CACHORRO.map((codigo) => SERVICIOS.find((servicio) => servicio.codigo === codigo));
+
+const totalPlan = dosisDelPlan.reduce((total, servicio) => total + servicio.precioPerro, 0);
+
+mostrar("Plan de vacunación de un cachorro", [
+  ...dosisDelPlan.map((servicio, i) => `Dosis ${i + 1}: ${servicio.nombre} · ${formatearPrecio(servicio.precioPerro)}`),
+  `Total del plan: ${formatearPrecio(totalPlan)}`,
+]);
 
 // =====================================================================
 // PASO 5 · Clase Cita con estado privado y validación
