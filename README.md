@@ -1,5 +1,23 @@
 # Portafolio · Desarrollo de Software V
 
+**Brigadier Hoo** · 4GS121-07
+
+Estudiante de la Licenciatura en Desarrollo y Gestión de Software, Universidad Tecnológica de Panamá, Centro Regional de Veraguas. II Semestre 2026.
+
+## Sitio publicado
+
+- [Mi página personal](https://brigadierhoo.github.io/2026ii-dsv-portafolio-4gs121-07-hoo-brigadier/)
+- [Mis entregas](https://brigadierhoo.github.io/2026ii-dsv-portafolio-4gs121-07-hoo-brigadier/modulos/)
+
+## Contenido
+
+- Módulo I: control de versiones con Git y GitHub.
+- Módulo II: páginas web y HTML.
+- Módulo III: hojas de estilo CSS.
+- Módulo IV: JavaScript.
+
+## Portafolio · Desarrollo de Software V
+
 Universidad Tecnológica de Panamá · Centro Regional de Veraguas
 II Semestre 2026
 
